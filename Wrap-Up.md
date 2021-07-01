@@ -1,3 +1,55 @@
+## 📝 Table of Contents
+
+- [대회 개요](#-대회-개요)
+- [대회 결과](#-대회-결과)
+- [접근 방법](#-접근-방법)
+- [회고](#-회고)
+
+---
+
+## 📖 대회 개요
+
+### 배경
+
+- 대량으로 물건이 만들어지고 소비를 하면서 심각한 쓰레기 문제를 낳고 있다.
+- 쓰레기 문제를 해결하기 위해 "분리 수거"를 통해 잘 분리 배출된 쓰레기는 자원으로서 가치를 인정 받아 재활용된다.
+- 그만큼 "분리 수거"가 중요하지만, "이 쓰레기가 어디에 속하는지", "어떤 것들을 분리해서 버리는 것이 맞는지" 등 정확한 분리수거 방법을 알기 어렵다는 문제점이 있다.
+- 쓰레기가 찍힌 사진을 가지고 Segmentation을 진행해 위의 문제를 해결하고자 한다.
+
+### 문제 정의
+
+쓰레기가 찍힌 사진의 픽셀을 배경을 포함한 12개의 클래스로 분류하는 Segmentation 모델
+
+- <i><b>input</b></i>:  쓰레기 이미지 <strong>(512, 512)</strong> 총 4109장과 COCO Format으로 이루어진 Annotation 파일
+```text
+├─ images
+│  ├─ id: 파일 안에서 image 고유 id, ex) 1
+│  ├─ height: 512
+│  ├─ width: 512
+│  └─ filename: ex) batch01_vt/002.jpg
+│
+└─ annotations
+   ├─ id: 파일 안에 annotation 고유 id, ex) 1
+   ├─ segmentation: masking 되어 있는 고유의 좌표
+   ├─ bbox: 객체가 존재하는 박스의 좌표 (xmin, ymin, w, h)
+   ├─ area: 객체가 존재하는 영역의 크기
+   ├─ category_id: 객체가 해당하는 class의 id
+   └─ image_id: annotation이 표시된 이미지 고유 id
+```
+- <i><b>output</b></i>: 12개의 클래스 
+    - Background, UNKNOWN, General trash, Paper, Paper pack, Metal, Glass, Plastic, Styrofoam, Plastic bag, Battery, Clothing
+
+
+### 평가 지표: <i>mIoU</i>
+
+<!-- $$
+IoU = \frac{X\cap Y}{X\cup Y} = \frac{X\cap Y}{\lvert X \rvert + \lvert Y \rvert - \lvert X \cap Y \rvert}
+$$ --> 
+
+<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=IoU%20%3D%20%5Cfrac%7BX%5Ccap%20Y%7D%7BX%5Ccup%20Y%7D%20%3D%20%5Cfrac%7BX%5Ccap%20Y%7D%7B%5Clvert%20X%20%5Crvert%20%2B%20%5Clvert%20Y%20%5Crvert%20-%20%5Clvert%20X%20%5Ccap%20Y%20%5Crvert%7D%0D" height="36px"></div>
+
+---
+
 ## 🏆 대회 결과
 
 - **순위** 62등, **mIoUC** 0.6472
@@ -5,7 +57,7 @@
 
 ---
 
-## 🚀 접근 방식
+## 🚀 접근 방법
 
 > 팀의 대회 참여 과정을 따라가면서 **내가 팀에 어떤 기여를 했는지** 위주로 작성하였습니다. 
 
